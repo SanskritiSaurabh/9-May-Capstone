@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    container_name: smart-expense-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./expenses.db
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DATABASE: smart_expense_tracker
+      MONGODB_COLLECTION: api_logs
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+
+  mongo:
+    image: mongo:7
+    container_name: smart-expense-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

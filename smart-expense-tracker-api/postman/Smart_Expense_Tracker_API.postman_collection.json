@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Smart Expense Tracker API",
+    "description": "Postman collection for the FastAPI Smart Expense Tracker backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "expense_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/health"
+      }
+    },
+    {
+      "name": "Create Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Lunch\",\n  \"amount\": \"250.00\",\n  \"category\": \"Food\",\n  \"expense_date\": \"2026-05-09\",\n  \"note\": \"Team lunch\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/expenses"
+      }
+    },
+    {
+      "name": "List Expenses",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/expenses"
+      }
+    },
+    {
+      "name": "Filter Expenses by Category",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/expenses?category=Food"
+      }
+    },
+    {
+      "name": "Get Expense",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/expenses/{{expense_id}}"
+      }
+    },
+    {
+      "name": "Update Expense",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": \"300.00\",\n  \"note\": \"Updated from Postman\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/expenses/{{expense_id}}"
+      }
+    },
+    {
+      "name": "Delete Expense",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/expenses/{{expense_id}}"
+      }
+    },
+    {
+      "name": "Upload CSV",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": "{{base_url}}/api/v1/expenses/upload-csv"
+      }
+    }
+  ]
+}
